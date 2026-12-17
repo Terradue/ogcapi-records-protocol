@@ -112,7 +112,15 @@ class OGCApiRecordsService(ABC):
 
     @abstractmethod
     def create_resource(self, collection_id: str, record: OGCRecord) -> OGCRecord:
-        """ """
+        """Persist a new record in the requested collection.
+
+        Args:
+            collection_id: Identifier of the destination collection.
+            record: Record to create.
+
+        Returns:
+            The created record, including any metadata supplied by the provider.
+        """
 
     @abstractmethod
     def get_feature(self, base_url: str, collection_id: str, feature_id: str) -> OGCRecord | None:
@@ -132,11 +140,28 @@ class OGCApiRecordsService(ABC):
         feature_id: str,
         body: dict[str, object],
     ) -> bool:
-        """ """
+        """Replace an existing record with the supplied document.
+
+        Args:
+            collection_id: Identifier of the containing collection.
+            feature_id: Identifier of the record to replace.
+            body: Replacement record document.
+
+        Returns:
+            True when the record was replaced, or False when it was not found.
+        """
 
     @abstractmethod
     def delete_resource(self, collection_id: str, feature_id: str) -> bool:
-        """ """
+        """Remove a record from the requested collection.
+
+        Args:
+            collection_id: Identifier of the containing collection.
+            feature_id: Identifier of the record to delete.
+
+        Returns:
+            True when the record was deleted, or False when it was not found.
+        """
 
     @final
     def get_conformance_declaration(self) -> ConformanceClasses:

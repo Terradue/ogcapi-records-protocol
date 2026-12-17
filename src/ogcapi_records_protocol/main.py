@@ -16,6 +16,11 @@
 #   filename:  ogcapi-features_bundled.yaml
 #   timestamp: 2026-12-17T12:19:42+00:00
 
+"""Expose catalogue service operations through FastAPI routes and HTTP error responses.
+
+Importing this module loads the registered ``ogcapi_records_service`` provider.
+"""
+
 from __future__ import annotations
 
 import math
@@ -86,7 +91,7 @@ async def validation_exception_handler(
 
 @app.exception_handler(Exception)
 async def unexpected_exception_handler(_request: Request, error: Exception) -> JSONResponse:
-    """Log unexpected application failures and return a generic STAC error."""
+    """Return a generic server error without exposing application failure details."""
     return JSONResponse(
         media_type=JSON_MEDIA_TYPE,
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -165,8 +170,11 @@ def describe_collection(
     collection_id: str = Path(..., alias="collectionId"),
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    describe the feature collection with id `collectionId`
+    """Return the requested collection's metadata as JSON.
+
+    Raises:
+        HTTPException: With status 404 if the collection is unavailable, or 500
+            if the service fails to retrieve it.
     """
     collection: Collection | None = None
 
@@ -231,8 +239,19 @@ def get_features(
     datetime: str | None = None,
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    fetch features
+    """Return records matching the supplied filters as a GeoJSON collection.
+
+    Args:
+        request: HTTP request used to construct the catalogue base URL.
+        collection_id: Identifier of the collection to search.
+        limit: Maximum result count, from 1 to 10000, or None for the provider default.
+        bbox: Four or six finite bounding-box coordinates, or None to omit the filter.
+        datetime: Instant or interval expression, or None to omit the time filter.
+        service: Injected catalogue service provider.
+
+    Raises:
+        HTTPException: With status 404 if the service returns None, or 500 if
+            the search fails. An empty collection is returned successfully.
     """
     search_result: ItemCollection | None = None
 
@@ -289,8 +308,15 @@ def create_resource(
     ] = None,
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    insert resource
+    """Create a record in the collection and return it as GeoJSON with status 201.
+
+    Args:
+        collection_id: Identifier of the destination collection.
+        body: Parsed record to persist; None is rejected as a missing body.
+        service: Injected catalogue service provider.
+
+    Raises:
+        HTTPException: With status 400 for a missing body, or 500 if creation fails.
     """
     if body is None:
         raise _bad_request("OGC API - Record body required")
@@ -324,8 +350,11 @@ def get_feature(
     feature_id: str = Path(..., alias="featureId"),
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    fetch a single feature
+    """Return the identified record from the collection as GeoJSON.
+
+    Raises:
+        HTTPException: With status 404 if the record is unavailable, or 500
+            if the service fails to retrieve it.
     """
     feature: OGCRecord | None = None
 
@@ -357,8 +386,17 @@ def update_resource(
     body: dict[str, object] | None = None,
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    replace resource
+    """Replace a record with the supplied body and return an empty 204 response.
+
+    Args:
+        collection_id: Identifier of the containing collection.
+        feature_id: Identifier of the record to replace.
+        body: Replacement document; None is rejected as a missing body.
+        service: Injected catalogue service provider.
+
+    Raises:
+        HTTPException: With status 400 for a missing body, 404 if the service
+            reports no replacement, or 500 if the service operation fails.
     """
     if body is None:
         raise _bad_request("OGC API - Record body required")
@@ -392,8 +430,11 @@ def delete_resource(
     feature_id: str = Path(..., alias="featureId"),
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
-    """
-    delete resource
+    """Delete the identified record and return an empty 204 response.
+
+    Raises:
+        HTTPException: With status 404 if the service reports no deletion, or
+            500 if the service operation fails.
     """
     updated: bool = False
 
@@ -421,8 +462,10 @@ def delete_resource(
 def get_conformance_declaration(
     service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> ConformanceClasses:
-    """
-    information about specifications that this API conforms to
+    """Return the conformance classes advertised by the catalogue service.
+
+    Raises:
+        HTTPException: With status 500 if the service cannot provide its declaration.
     """
     try:
         return service.get_conformance_declaration()
