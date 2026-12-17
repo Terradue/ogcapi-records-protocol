@@ -112,8 +112,7 @@ class OGCApiRecordsService(ABC):
 
     @abstractmethod
     def create_resource(self, collection_id: str, record: OGCRecord) -> OGCRecord:
-        """
-        """
+        """ """
 
     @abstractmethod
     def get_feature(self, base_url: str, collection_id: str, feature_id: str) -> OGCRecord | None:
@@ -133,13 +132,11 @@ class OGCApiRecordsService(ABC):
         feature_id: str,
         body: dict[str, object],
     ) -> bool:
-        """
-        """
+        """ """
 
     @abstractmethod
     def delete_resource(self, collection_id: str, feature_id: str) -> bool:
-        """
-        """
+        """ """
 
     @final
     def get_conformance_declaration(self) -> ConformanceClasses:
@@ -148,7 +145,5 @@ class OGCApiRecordsService(ABC):
         Adopter implementations must fulfill these advertised capabilities.
         """
         return ConformanceClasses(
-            conforms_to=[
-                "http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/core"
-            ]
+            conforms_to=["http://www.opengis.net/spec/ogcapi-records-1/1.0/conf/core"]
         )

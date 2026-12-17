@@ -215,6 +215,19 @@ ignore = [
 # OpenAPI-generated signatures and HTTP status literals mirror the API schema.
 "src/ogcapi_records_protocol/**/*.py" = ["PLR0913", "PLR2004"]
 
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI reads Depends markers as dependency metadata, not mutable defaults.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.flake8-type-checking]
+# FastAPI resolves endpoint annotations at runtime during route registration.
+runtime-evaluated-decorators = [
+  "fastapi.FastAPI.get",
+  "fastapi.FastAPI.post",
+  "fastapi.FastAPI.put",
+  "fastapi.FastAPI.delete",
+]
+
 [tool.ruff.lint.mccabe]
 # Flag errors (C901) whenever complexity exceeds 10 (default is 10)
 max-complexity = 7

@@ -25,12 +25,11 @@ from fastapi import Body, Depends, FastAPI, HTTPException, Path, Query, Request,
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import AfterValidator, BeforeValidator, PlainValidator
-from pystac import Collection
 from pystac.extensions.ogc_record import OGCRecord
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 if TYPE_CHECKING:
-    from pystac import ItemCollection
+    from pystac import Collection, ItemCollection
 
 from .models import (
     Collections,
@@ -50,8 +49,8 @@ ogcapi_records_service = load_dependency("ogcapi_records_service")
 
 
 app = FastAPI(
-    title='A sample API conforming to the draft standard OGC API - Features - Part 1: Core & OGC API - Features - Part 4: Create, replace, update and delete',
-    version='1.0.0',
+    title="A sample API conforming to the draft standard OGC API - Features - Part 1: Core & OGC API - Features - Part 4: Create, replace, update and delete",
+    version="1.0.0",
     description='This is a sample OpenAPI definition that conforms to the conformance\nclasses "Core", "GeoJSON", "HTML" and "OpenAPI 3.0" of the draft\nstandard "OGC API - Features - Part 1: Core" and to the conformance \nclasses "Create/Replace/Delete" and "Features" of the draft standard\n"OGC API - Features - Part 4: Create, replace, update and delete".\n\nThis example is a generic OGC API Features definition that uses path\nparameters to describe all feature collections and all features.\nThe generic OpenAPI definition does not provide any details on the\ncollections or the feature content. This information is only available\nfrom accessing the feature collection resources.\n\nThere is [another example](ogcapi-features-4-example2.yaml)\nthat specifies each collection explicitly.',
 )
 
@@ -63,9 +62,9 @@ async def http_exception_handler(_request: Request, error: StarletteHTTPExceptio
         media_type=JSON_MEDIA_TYPE,
         status_code=error.status_code,
         headers=error.headers,
-        content=OGCException(
-            code=str(error.status_code), description=str(error.detail)
-        ).model_dump(mode="json", exclude_none=True),
+        content=OGCException(code=str(error.status_code), description=str(error.detail)).model_dump(
+            mode="json", exclude_none=True
+        ),
     )
 
 
@@ -118,12 +117,14 @@ def _get_url(request: Request) -> str:
 
 
 @app.get(
-    '/',
+    "/",
     response_model=LandingPage,
     responses={"4XX": {"model": OGCException}, "5XX": {"model": OGCException}},
-    tags=['Capabilities'],
+    tags=["Capabilities"],
 )
-def get_landing_page(request: Request, service: OGCApiRecordsService = Depends(ogcapi_records_service)) -> Response:
+def get_landing_page(
+    request: Request, service: OGCApiRecordsService = Depends(ogcapi_records_service)
+) -> Response:
     """Return the configured service catalogue landing page."""
     try:
         landing_page: LandingPage = service.get_landing_page(_get_url(request))
@@ -137,12 +138,14 @@ def get_landing_page(request: Request, service: OGCApiRecordsService = Depends(o
 
 
 @app.get(
-    '/collections',
+    "/collections",
     response_model=Collections,
     responses={"4XX": {"model": OGCException}, "5XX": {"model": OGCException}},
-    tags=['Capabilities'],
+    tags=["Capabilities"],
 )
-def get_collections(request: Request, service: OGCApiRecordsService = Depends(ogcapi_records_service)) -> Collections:
+def get_collections(
+    request: Request, service: OGCApiRecordsService = Depends(ogcapi_records_service)
+) -> Collections:
     """List collections from the configured service."""
     try:
         return service.get_collections(_get_url(request))
@@ -153,14 +156,14 @@ def get_collections(request: Request, service: OGCApiRecordsService = Depends(og
 
 
 @app.get(
-    '/collections/{collectionId}',
+    "/collections/{collectionId}",
     responses={"4XX": {"model": OGCException}, "5XX": {"model": OGCException}},
-    tags=['Capabilities'],
+    tags=["Capabilities"],
 )
 def describe_collection(
     request: Request,
-    collection_id: str = Path(..., alias='collectionId'),
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    collection_id: str = Path(..., alias="collectionId"),
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     describe the feature collection with id `collectionId`
@@ -175,9 +178,7 @@ def describe_collection(
         ) from e
 
     if collection:
-        return JSONResponse(
-            content=collection.to_dict(), media_type=JSON_MEDIA_TYPE
-        )
+        return JSONResponse(content=collection.to_dict(), media_type=JSON_MEDIA_TYPE)
 
     raise _not_found(f"Collection {collection_id} does not exist in this Catalogue")
 
@@ -208,18 +209,18 @@ def _validate_bbox_coordinates(bbox: list[float] | None) -> list[float] | None:
 
 
 @app.get(
-    '/collections/{collectionId}/items',
+    "/collections/{collectionId}/items",
     response_class=Response,
     responses={
         "200": {"content": {GEOJSON_MEDIA_TYPE: {}}},
         "4XX": {"model": OGCException},
         "5XX": {"model": OGCException},
     },
-    tags=['Data'],
+    tags=["Data"],
 )
 def get_features(
     request: Request,
-    collection_id: str = Path(..., alias='collectionId'),
+    collection_id: str = Path(..., alias="collectionId"),
     limit: Annotated[int | None, Query(ge=1, le=10000)] = 10,
     bbox: Annotated[
         list[float] | None,
@@ -228,7 +229,7 @@ def get_features(
         Query(min_length=4, max_length=6),
     ] = None,
     datetime: str | None = None,
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     fetch features
@@ -267,25 +268,26 @@ def _parse_record_body(value: object) -> OGCRecord:
 
 
 @app.post(
-    '/collections/{collectionId}/items',
+    "/collections/{collectionId}/items",
     status_code=status.HTTP_201_CREATED,
     responses={
         "201": {"content": {GEOJSON_MEDIA_TYPE: {}}},
         "4XX": {"model": OGCException},
         "5XX": {"model": OGCException},
     },
-    tags=['insert'],
+    tags=["insert"],
 )
 def create_resource(
-    collection_id: str = Path(..., alias='collectionId'),
+    collection_id: str = Path(..., alias="collectionId"),
     body: Annotated[
         Annotated[
             OGCRecord,
             PlainValidator(_parse_record_body, json_schema_input_type=dict[str, object]),
-        ] | None,
+        ]
+        | None,
         Body(media_type=GEOJSON_MEDIA_TYPE),
     ] = None,
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     insert resource
@@ -300,23 +302,27 @@ def create_resource(
             f"An error occurred when getting Features from Collection {collection_id}: {e}"
         ) from e
 
-    return JSONResponse(content=record_created.to_dict(), status_code=status.HTTP_201_CREATED, media_type=GEOJSON_MEDIA_TYPE)
+    return JSONResponse(
+        content=record_created.to_dict(),
+        status_code=status.HTTP_201_CREATED,
+        media_type=GEOJSON_MEDIA_TYPE,
+    )
 
 
 @app.get(
-    '/collections/{collectionId}/items/{featureId}',
+    "/collections/{collectionId}/items/{featureId}",
     responses={
         "200": {"content": {GEOJSON_MEDIA_TYPE: {}}},
         "4XX": {"model": OGCException},
         "5XX": {"model": OGCException},
     },
-    tags=['Data'],
+    tags=["Data"],
 )
 def get_feature(
     request: Request,
-    collection_id: str = Path(..., alias='collectionId'),
-    feature_id: str = Path(..., alias='featureId'),
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    collection_id: str = Path(..., alias="collectionId"),
+    feature_id: str = Path(..., alias="featureId"),
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     fetch a single feature
@@ -339,17 +345,17 @@ def get_feature(
 
 
 @app.put(
-    '/collections/{collectionId}/items/{featureId}',
+    "/collections/{collectionId}/items/{featureId}",
     response_model=None,
     status_code=204,
-    responses={'500': {'model': Exception}},
-    tags=['update'],
+    responses={"500": {"model": Exception}},
+    tags=["update"],
 )
 def update_resource(
-    collection_id: str = Path(..., alias='collectionId'),
-    feature_id: str = Path(..., alias='featureId'),
+    collection_id: str = Path(..., alias="collectionId"),
+    feature_id: str = Path(..., alias="featureId"),
     body: dict[str, object] | None = None,
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     replace resource
@@ -369,20 +375,22 @@ def update_resource(
     if updated:
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
-    raise _not_found(f"OGC Record identified by id {feature_id} does not exist in the Collection {collection_id}")
+    raise _not_found(
+        f"OGC Record identified by id {feature_id} does not exist in the Collection {collection_id}"
+    )
 
 
 @app.delete(
-    '/collections/{collectionId}/items/{featureId}',
+    "/collections/{collectionId}/items/{featureId}",
     response_model=None,
     status_code=204,
-    responses={'500': {'model': Exception}},
-    tags=['delete'],
+    responses={"500": {"model": Exception}},
+    tags=["delete"],
 )
 def delete_resource(
-    collection_id: str = Path(..., alias='collectionId'),
-    feature_id: str = Path(..., alias='featureId'),
-    service: OGCApiRecordsService = Depends(ogcapi_records_service)
+    collection_id: str = Path(..., alias="collectionId"),
+    feature_id: str = Path(..., alias="featureId"),
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
 ) -> Response:
     """
     delete resource
@@ -399,16 +407,20 @@ def delete_resource(
     if updated:
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
-    raise _not_found(f"OGC Record identified by id {feature_id} does not exist in the Collection {collection_id}")
+    raise _not_found(
+        f"OGC Record identified by id {feature_id} does not exist in the Collection {collection_id}"
+    )
 
 
 @app.get(
-    '/conformance',
+    "/conformance",
     response_model=ConformanceClasses,
-    responses={'500': {'model': Exception}},
-    tags=['Capabilities'],
+    responses={"500": {"model": Exception}},
+    tags=["Capabilities"],
 )
-def get_conformance_declaration(service: OGCApiRecordsService = Depends(ogcapi_records_service)) -> ConformanceClasses:
+def get_conformance_declaration(
+    service: OGCApiRecordsService = Depends(ogcapi_records_service),
+) -> ConformanceClasses:
     """
     information about specifications that this API conforms to
     """
