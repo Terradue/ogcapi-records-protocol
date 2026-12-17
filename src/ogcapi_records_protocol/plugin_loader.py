@@ -26,7 +26,7 @@ def load_dependency(name: str) -> Callable[..., object]:
             provider is registered.
     """
     matches = entry_points(
-        group="stacapi.service",
+        group="ogcapi.service",
         name=name,
     )
 
