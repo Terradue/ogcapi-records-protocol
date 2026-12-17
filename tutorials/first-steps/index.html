@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/ogcapi-records-protocol/tutorials/first-steps/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>First provider - OGC API - Records - Protocol</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "First provider";
+        var mkdocs_page_input_path = "tutorials/first-steps.md";
+        var mkdocs_page_url = "/ogcapi-records-protocol/tutorials/first-steps/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> OGC API - Records - Protocol
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">First provider</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-create-a-provider-project">1. Create a provider project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-implement-the-service">2. Implement the service</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-install-and-exercise-the-provider">3. Install and exercise the provider</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-connect-the-http-adapter">4. Connect the HTTP adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-connect-your-backend">5. Connect your backend</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/register-service/">Register a service</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/deploy-uvicorn/">Run with Uvicorn</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/use-cli/">Run commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/validate-demo/">Run and validate the demo</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/api/">Service and HTTP API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/openapi.html">OpenAPI</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">OGC API - Records - Protocol</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorials</li>
+      <li class="breadcrumb-item active">First provider</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/ogcapi-records-protocol/edit/main/docs/tutorials/first-steps.md">Edit on ogcapi-records-protocol</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <!--
+Copyright 2026 Terradue
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<h1 id="build-your-first-provider">Build your first provider<a class="headerlink" href="#build-your-first-provider" title="Permanent link">&para;</a></h1>
+<p>This tutorial implements an empty catalogue with all seven abstract operations.
+It demonstrates provider packaging and discovery without a database. Writes are
+intentionally unavailable; this is an integration example, not a conformant
+production catalogue. First exercise the provider directly, then run the HTTP adapter.</p>
+<h2 id="1-create-a-provider-project">1. Create a provider project<a class="headerlink" href="#1-create-a-provider-project" title="Permanent link">&para;</a></h2>
+<p>In a separate directory, create:</p>
+<div class="highlight"><pre><span></span><code>my-records/
+├── pyproject.toml
+└── src/
+    └── my_records/
+        ├── __init__.py
+        └── provider.py
+</code></pre></div>
+<p>Leave <code>__init__.py</code> empty. Use this <code>pyproject.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"hatchling"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hatchling.build"</span>
+
+<span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my-records"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.11"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"ogcapi-records-protocol"</span><span class="p">]</span>
+
+<span class="k">[project.entry-points.</span><span class="s2">"ogcapi.service"</span><span class="k">]</span>
+<span class="n">ogcapi_records_service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_records.provider:create_service"</span>
+
+<span class="k">[tool.hatch.build.targets.wheel]</span>
+<span class="n">packages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src/my_records"</span><span class="p">]</span>
+</code></pre></div>
+<h2 id="2-implement-the-service">2. Implement the service<a class="headerlink" href="#2-implement-the-service" title="Permanent link">&para;</a></h2>
+<p>Put this in <code>src/my_records/provider.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pystac</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">ItemCollection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pystac.extensions.ogc_record</span><span class="w"> </span><span class="kn">import</span> <span class="n">OGCRecord</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ogcapi_records_protocol.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collections</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ogcapi_records_protocol.ogcapi_records_service</span><span class="w"> </span><span class="kn">import</span> <span class="n">OGCApiRecordsService</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">EmptyCatalogueService</span><span class="p">(</span><span class="n">OGCApiRecordsService</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Expose an empty catalogue to demonstrate provider integration."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_collections</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Collections</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return an empty collection listing."""</span>
+        <span class="k">return</span> <span class="n">Collections</span><span class="p">(</span><span class="n">collections</span><span class="o">=</span><span class="p">[],</span> <span class="n">links</span><span class="o">=</span><span class="p">[])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe_collection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Collection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report that the collection does not exist."""</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_features</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">bbox</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">datetime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ItemCollection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report that the collection to search does not exist."""</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_feature</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OGCRecord</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report that the record does not exist."""</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_resource</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">OGCRecord</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OGCRecord</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reject creation because the demonstration has no writable collections.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: Always; this example has no persistent backend.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"The empty example does not support creation"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_resource</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report that there is no record to replace."""</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete_resource</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">collection_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report that there is no record to delete."""</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_service</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">OGCApiRecordsService</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Supply the demonstration catalogue to the HTTP adapter."""</span>
+    <span class="k">return</span> <span class="n">EmptyCatalogueService</span><span class="p">(</span>
+        <span class="nb">id</span><span class="o">=</span><span class="s2">"empty-catalogue"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Empty catalogue"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"An empty provider integration example"</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The inherited methods supply landing-page metadata and the conformance declaration.
+For a real collection with no matches, return <code>ItemCollection([])</code> rather than
+<code>None</code>: the latter maps to 404. Creation failures in this example map to 500;
+implement persistence before exposing write operations to clients.</p>
+<h2 id="3-install-and-exercise-the-provider">3. Install and exercise the provider<a class="headerlink" href="#3-install-and-exercise-the-provider" title="Permanent link">&para;</a></h2>
+<p>From <code>my-records/</code>:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>uvicorn
+</code></pre></div>
+<p>Run this Python snippet in that environment:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">my_records.provider</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_service</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ogcapi_records_protocol.plugin_loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dependency</span>
+
+<span class="n">service</span> <span class="o">=</span> <span class="n">create_service</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">get_collections</span><span class="p">(</span><span class="s2">"http://localhost:8000"</span><span class="p">)</span><span class="o">.</span><span class="n">collections</span> <span class="o">==</span> <span class="p">[]</span>
+<span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">describe_collection</span><span class="p">(</span><span class="s2">"http://localhost:8000"</span><span class="p">,</span> <span class="s2">"missing"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">delete_resource</span><span class="p">(</span><span class="s2">"missing"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<span class="k">assert</span> <span class="n">load_dependency</span><span class="p">(</span><span class="s2">"ogcapi_records_service"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">create_service</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">get_conformance_declaration</span><span class="p">()</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">by_alias</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</code></pre></div>
+<p>Expect a <code>conformsTo</code> list containing the OGC Records Part 1 Core URI. The discovery
+assertion verifies installed entry-point metadata without importing the route module.</p>
+<h2 id="4-connect-the-http-adapter">4. Connect the HTTP adapter<a class="headerlink" href="#4-connect-the-http-adapter" title="Permanent link">&para;</a></h2>
+<p>The server target is:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>uvicorn<span class="w"> </span>ogcapi_records_protocol.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</code></pre></div>
+<p>The example returns an empty listing from <code>GET /collections</code>,
+a declaration from <code>GET /conformance</code>, and 404 for missing collections and records.
+See <a href="../../how-to/deploy-uvicorn/">Run with Uvicorn</a> for deployment details.</p>
+<h2 id="5-connect-your-backend">5. Connect your backend<a class="headerlink" href="#5-connect-your-backend" title="Permanent link">&para;</a></h2>
+<p>Replace the empty operations with backend access and metadata mapping. Implement
+filter interpretation, collection and record lookup, and persistent create,
+replace, and delete operations. Keep method signatures compatible with the
+<a href="../../reference/api/">service contract</a>. Your factory should obtain a configured
+service with a lifecycle suitable for your backend; the adapter does not provide
+a shared store or connection manager.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../how-to/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/ogcapi-records-protocol" class="fa fa-code-fork" style="color: #fcfcfc"> ogcapi-records-protocol</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../how-to/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

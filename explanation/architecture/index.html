@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/ogcapi-records-protocol/explanation/architecture/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Architecture - OGC API - Records - Protocol</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Architecture";
+        var mkdocs_page_input_path = "explanation/architecture.md";
+        var mkdocs_page_url = "/ogcapi-records-protocol/explanation/architecture/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> OGC API - Records - Protocol
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First provider</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/register-service/">Register a service</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/deploy-uvicorn/">Run with Uvicorn</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/use-cli/">Run commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/validate-demo/">Run and validate the demo</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/api/">Service and HTTP API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/openapi.html">OpenAPI</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Architecture</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#responsibilities">Responsibilities</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#runtime-composition">Runtime composition</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#schemas-and-generated-artifacts">Schemas and generated artifacts</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">OGC API - Records - Protocol</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Explanation</li>
+      <li class="breadcrumb-item active">Architecture</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/ogcapi-records-protocol/edit/main/docs/explanation/architecture.md">Edit on ogcapi-records-protocol</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <!--
+Copyright 2026 Terradue
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<h1 id="architecture-the-http-adapter-and-service-port">Architecture: the HTTP adapter and service port<a class="headerlink" href="#architecture-the-http-adapter-and-service-port" title="Permanent link">&para;</a></h1>
+<p><code>OGCApiRecordsService</code> separates catalogue operations from HTTP delivery. The
+FastAPI adapter depends on this abstract service contract; an installed provider
+supplies the implementation. Providers can map existing metadata into the contract
+without adopting a particular database.</p>
+<p><img alt="Architecture" src="../../diagrams/architecture.svg" /></p>
+<h2 id="responsibilities">Responsibilities<a class="headerlink" href="#responsibilities" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP adapter</td>
+<td>Parse inputs, call the provider, serialize results, and map errors to HTTP.</td>
+</tr>
+<tr>
+<td>Service port</td>
+<td>Declare seven abstract catalogue operations and two shared metadata methods.</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Apply filters, look up records, construct result links, and persist changes.</td>
+</tr>
+<tr>
+<td>Factory</td>
+<td>Supply a configured service with the resource lifetime appropriate to the backend.</td>
+</tr>
+</tbody>
+</table>
+<p>The port uses PySTAC <code>Collection</code> and <code>ItemCollection</code>, the extension's <code>OGCRecord</code>,
+and this package's response models. It is an OGC-facing integration contract,
+not a storage abstraction. Provider methods receive ordinary Python arguments
+and do not need FastAPI requests or responses.</p>
+<p>Read operations receive a base URL for links. Write operations receive collection
+and record identifiers plus their payloads. Creation uses an <code>OGCRecord</code>; replacement
+currently receives a dictionary. The <a href="../../reference/api/">reference</a> records these
+differences rather than assuming both operations use the same representation.</p>
+<h2 id="runtime-composition">Runtime composition<a class="headerlink" href="#runtime-composition" title="Permanent link">&para;</a></h2>
+<p>Importing <code>main</code> loads the unique <code>ogcapi_records_service</code> callable from the
+<code>ogcapi.service</code> entry-point group. FastAPI uses it as a dependency. Provider
+selection is determined by the installed environment, not by an environment
+variable or a CLI option.</p>
+<p>The inherited landing-page method constructs catalogue links and includes the
+conformance declaration. The inherited conformance method advertises Part 1 Core.
+Both are marked <code>final</code>; concrete providers implement the other seven methods.
+Declaring conformance does not test a backend's behavior.</p>
+<h2 id="schemas-and-generated-artifacts">Schemas and generated artifacts<a class="headerlink" href="#schemas-and-generated-artifacts" title="Permanent link">&para;</a></h2>
+<p>The repository stores OpenAPI inputs under <code>openapi/</code>. <code>task generate_openapi</code>
+builds the bundled HTML reference; <code>task generate_fastapi</code> generates API artifacts.
+Generation can overwrite application files, so it is a maintainer operation,
+not a provider registration step. Schema-defined model changes belong in their
+source schema and configured generator workflow.</p>
+<p>The checked-in OpenAPI example and runtime application have diverged. Use the
+route and service tables in the reference to understand this revision, and use
+runtime <code>/openapi.json</code> to inspect a successfully started deployment. The bundled
+HTML is an upstream specification example, not a guarantee of implemented routes.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/ogcapi-records-protocol" class="fa fa-code-fork" style="color: #fcfcfc"> ogcapi-records-protocol</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+@startuml
+allowmixing
+
+() "HTTP" as http
+
+component "OGC API - Record" as ogcapi_record_protocol {
+  component "OGC API - Record" as fast <<FastAPI>>
+  
+  component "Relational DataBase" as rdb_s <<Service>>
+  component "Graph" as gdb_s <<Service>>
+  component "Document DataBase" as ddb_s <<Service>>
+  component "Key/Value Store" as kvdb_s <<Service>>
+
+  fast --> rdb_s : ""project.entry-points."ogcapi.service"""
+  fast --> gdb_s : ""project.entry-points."ogcapi.service"""
+  fast --> ddb_s : ""project.entry-points."ogcapi.service"""
+  fast --> kvdb_s : ""project.entry-points."ogcapi.service"""
+}
+
+note left of ogcapi_record_protocol
+Supports OGC API - Records:
+* Core
+* Create
+* Replace
+* Update
+* Delete
+* Harvest
+end note
+
+http -- ogcapi_record_protocol : STAC APIs
+
+database "Relational DataBase" as rdb {
+  object "Table 1" as table_a
+  object "Table N" as table_n
+  diamond dia
+  table_a -> dia
+  dia -> table_n
+}
+
+database "Graph" as gdb {
+  state Node1
+  state Node2
+  state NodeN
+  
+  Node1 -> Node2
+  Node1 --> NodeN
+  Node2 --> NodeN
+}
+
+database "Document DataBase" as ddb {
+  artifact "Document 1" as d1
+  artifact "Document N" as dn
+  d1 -[hidden]- dn
+}
+
+database "Key/Value Store" as kvdb {
+  map "Data" as myMap {
+    Key1 => Value1
+    Key2 => Value2
+  }
+}
+
+rdb_s --> rdb
+gdb_s --> gdb
+ddb_s --> ddb
+kvdb_s --> kvdb
+
+@enduml

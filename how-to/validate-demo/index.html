@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/ogcapi-records-protocol/how-to/validate-demo/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Run and validate the demo - OGC API - Records - Protocol</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Run and validate the demo";
+        var mkdocs_page_input_path = "how-to/validate-demo.md";
+        var mkdocs_page_url = "/ogcapi-records-protocol/how-to/validate-demo/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> OGC API - Records - Protocol
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First provider</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../register-service/">Register a service</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../deploy-uvicorn/">Run with Uvicorn</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../use-cli/">Run commands</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Run and validate the demo</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#start-and-explore">Start and explore</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#validate-against-the-openapi-contract">Validate against the OpenAPI contract</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#automated-demo-checks">Automated demo checks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-and-provider-behavior">Data and provider behavior</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/api/">Service and HTTP API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/openapi.html">OpenAPI</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">OGC API - Records - Protocol</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">How-to guides</li>
+      <li class="breadcrumb-item active">Run and validate the demo</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/ogcapi-records-protocol/edit/main/docs/how-to/validate-demo.md">Edit on ogcapi-records-protocol</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="run-and-validate-the-demo">Run and validate the demo<a class="headerlink" href="#run-and-validate-the-demo" title="Permanent link">&para;</a></h1>
+<p>A complete provider for the existing FastAPI adapter, inspired by the STAC
+protocol demo. It uses three synthetic city observations and SQLite, so there is
+no data download or external database to operate. All seven abstract service
+methods are implemented, including persistent creation, replacement, and deletion.</p>
+<h2 id="start-and-explore">Start and explore<a class="headerlink" href="#start-and-explore" title="Permanent link">&para;</a></h2>
+<p>Requirements: Python 3.12 and <code>uv</code>. Run from the repository root:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>demo/start.sh
+</code></pre></div>
+<p>This creates <code>demo/.venv</code>, installs the local protocol and demo, registers
+<code>ogcapi.service:ogcapi_records_service</code>, and serves on <code>http://127.0.0.1:8091</code>.
+The script forwards Uvicorn arguments, for example <code>--port 8000</code>. Only one provider
+with this entry-point name should be installed in this environment.</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>demo/examples.sh
+<span class="c1"># An alternate address:</span>
+bash<span class="w"> </span>demo/examples.sh<span class="w"> </span>http://127.0.0.1:8000
+</code></pre></div>
+<p>Interactive documentation is at <code>/docs</code>; <code>/openapi.json</code> is the runtime FastAPI
+description. The contract check below deliberately uses the repository YAML,
+not that generated runtime description.</p>
+<h2 id="validate-against-the-openapi-contract">Validate against the OpenAPI contract<a class="headerlink" href="#validate-against-the-openapi-contract" title="Permanent link">&para;</a></h2>
+<p>With the server running, use another terminal:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>demo/validate.sh
+<span class="c1"># An alternate address:</span>
+bash<span class="w"> </span>demo/validate.sh<span class="w"> </span>--base-url<span class="w"> </span>http://127.0.0.1:8000
+</code></pre></div>
+<p>The validator loads <strong><code>openapi/ogcapi-features.yaml</code> directly</strong>, validates the
+specification, and resolves its external references. Network access to the
+referenced schemas is required. References point to upstream <code>master</code>, so an
+upstream change can change the validation result; a stale bundled file is never
+silently substituted. You can explicitly pass another contract with <code>--schema</code>.</p>
+<p>Only <code>servers</code> is remapped in memory to the selected demo URL. Paths, parameters,
+status codes, media types, schemas, and references are not rewritten. OpenAPI-core
+validates each normal request before sending it and each response after receipt.
+GeoJSON and problem JSON are decoded as JSON before schema validation.</p>
+<p>The runner checks <strong>31 exchanges</strong>, covering all nine declared operations:</p>
+<ul>
+<li>Landing page, conformance, collection listing and description, record listing and lookup.</li>
+<li>Result limits, 2D and 3D bounding-box inputs, antimeridian crossing, empty results,
+  datetime instants, open/closed intervals, and combined filters.</li>
+<li>Create, retrieve, replace, retrieve the replacement, delete, and confirm absence.</li>
+<li>Duplicate creation (the current protocol maps this provider exception to 500),
+  unknown collections/records, and repeated deletion/replacement of a missing record.</li>
+<li>Invalid query values: the schema must reject the input, and the server's 400
+  response must match the documented error response.</li>
+</ul>
+<p>Any mismatch stops the run and returns a nonzero exit status. CRUD validation
+uses a unique temporary ID and cleans it up in <code>finally</code>. It never edits the
+three seed records. Run against a fresh demo database: the expected query results
+assume those seeds are present and no additional records have been added.</p>
+<p>Passing demonstrates these JSON exchanges and behaviors against this example
+contract; it is not an OGC conformance certification or an exhaustive fuzz test.
+The YAML describes OGC Features core/transactions, not the entire OGC Records
+standard. HTML negotiation, PATCH, harvest, and pagination are not implemented.</p>
+<h2 id="automated-demo-checks">Automated demo checks<a class="headerlink" href="#automated-demo-checks" title="Permanent link">&para;</a></h2>
+<p>After installation:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>demo/.venv/bin/python<span class="w"> </span>-e<span class="w"> </span><span class="s1">'./demo[test]'</span>
+demo/.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>demo/tests<span class="w"> </span>-q
+</code></pre></div>
+<p>The tests cover filtering, missing resources, persistence across service instances,
+rejection of duplicate IDs, and deletion surviving restart. Validator tests prove
+that malformed bodies, wrong media types, and wrong status codes fail. A live test
+starts Uvicorn on an OS-assigned local socket with a temporary database, runs all
+31 contract exchanges, and shuts it down. It does not depend on a manually running
+server. The live test uses POSIX file-descriptor inheritance, matching these Bash
+scripts. Contract tests need network access for external schema references.</p>
+<p>Protocol tests remain available through <code>hatch run test:test-cov</code>. To check the
+additional demo code with the repository's tools:</p>
+<div class="highlight"><pre><span></span><code>hatch<span class="w"> </span>run<span class="w"> </span>dev:format-check<span class="w"> </span>src<span class="w"> </span>tests<span class="w"> </span>demo/ogcapi_records_demo<span class="w"> </span>demo/tests
+hatch<span class="w"> </span>run<span class="w"> </span>dev:lint-check<span class="w"> </span>src<span class="w"> </span>tests<span class="w"> </span>demo/ogcapi_records_demo<span class="w"> </span>demo/tests
+hatch<span class="w"> </span>run<span class="w"> </span>dev:typecheck<span class="w"> </span>--python-executable<span class="w"> </span>demo/.venv/bin/python<span class="w"> </span>src<span class="w"> </span>tests<span class="w"> </span>demo/ogcapi_records_demo<span class="w"> </span>demo/tests
+hatch<span class="w"> </span>run<span class="w"> </span>dev:security<span class="w"> </span>src<span class="w"> </span>demo/ogcapi_records_demo
+</code></pre></div>
+<h2 id="data-and-provider-behavior">Data and provider behavior<a class="headerlink" href="#data-and-provider-behavior" title="Permanent link">&para;</a></h2>
+<p>To start with a fresh database at a path that does not already exist:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">RECORDS_DEMO_DB</span><span class="o">=</span>/tmp/records-demo-fresh.sqlite<span class="w"> </span>bash<span class="w"> </span>demo/start.sh
+</code></pre></div>
+<p>The default database is <code>demo/data/records.sqlite</code>, excluded from Git. Set
+<code>RECORDS_DEMO_DB</code> to an absolute path to select another database before starting
+the server. A new database is seeded once; subsequent starts preserve edits and
+deletions. To obtain a fresh demo, select a new database path. SQLite transactions
+protect writes and every operation closes its connection. Multiple server workers
+can share the same database file.</p>
+<p>The <code>observations</code> collection contains <code>rome</code>, <code>london</code>, and <code>tokyo</code>. Results are
+sorted by ID. Limits apply after filtering; <code>numberMatched</code> and <code>numberReturned</code>
+are included. Spatial filtering uses record bounding boxes and ignores elevation
+in six-value query boxes. Temporal filtering uses each record's datetime instant
+with inclusive, timezone-aware bounds. Records without a bbox/datetime do not
+match the respective filters. This small provider scans stored records in Python;
+it is not intended as a large-catalogue query engine.</p>
+<p>POST accepts a GeoJSON record with an ID and never overwrites an existing record.
+PUT requires the body ID to match the URL ID. Missing records return the service
+contract's <code>None</code>/<code>False</code> values. Backend exceptions currently map to 500, including
+duplicate creation, invalid replacement data, and invalid datetime expressions.
+No authentication is provided; the startup script binds to localhost by default.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../use-cli/" class="btn btn-neutral float-left" title="Run commands"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../reference/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/ogcapi-records-protocol" class="fa fa-code-fork" style="color: #fcfcfc"> ogcapi-records-protocol</a>
+        </span>
+    
+    
+      <span><a href="../use-cli/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

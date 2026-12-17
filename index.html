@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="A FastAPI HTTP adapter for OGC API - Records with pluggable catalogue providers." /><link rel="canonical" href="https://terradue.github.io/ogcapi-records-protocol/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>OGC API - Records - Protocol</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Home";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/ogcapi-records-protocol/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> OGC API - Records - Protocol
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Home</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#start-here">Start here</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#current-scope">Current scope</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="tutorials/first-steps/">First provider</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/register-service/">Register a service</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/deploy-uvicorn/">Run with Uvicorn</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/use-cli/">Run commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="how-to/validate-demo/">Run and validate the demo</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="reference/api/">Service and HTTP API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="reference/openapi.html">OpenAPI</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">OGC API - Records - Protocol</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Home</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/ogcapi-records-protocol/edit/main/docs/index.md">Edit on ogcapi-records-protocol</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <!--
+Copyright 2026 Terradue
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<h1 id="ogc-api-records-protocol">OGC API - Records - Protocol<a class="headerlink" href="#ogc-api-records-protocol" title="Permanent link">&para;</a></h1>
+<p>Expose an existing catalogue through a FastAPI HTTP adapter while keeping data
+access and persistence in your own Python service. The adapter supplies routes,
+request parsing, response serialization, and HTTP error handling. Your installed
+provider implements <code>OGCApiRecordsService</code> and maps your backend's metadata to
+PySTAC collections and OGC records.</p>
+<p>No database is bundled. Providers can connect to a database, search index, files,
+or a remote catalogue without changing the route module.</p>
+<p><img alt="Architecture" src="diagrams/architecture.svg" /></p>
+<h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="how-to/validate-demo/">Run and validate the demo</a>: explore a SQLite provider and check its OpenAPI contract.</li>
+<li><a href="tutorials/first-steps/">Build your first provider</a>: implement and exercise an empty catalogue.</li>
+<li><a href="how-to/install/">Install</a>: prepare the protocol, provider, and ASGI server.</li>
+<li><a href="how-to/register-service/">Register a service factory</a>: configure provider discovery.</li>
+<li><a href="how-to/deploy-uvicorn/">Run with Uvicorn</a>: start the HTTP adapter.</li>
+<li><a href="reference/api/">Service reference</a>: check signatures, routes, and response semantics.</li>
+<li><a href="explanation/architecture/">Architecture</a>: understand the provider boundary.</li>
+</ul>
+<h2 id="current-scope">Current scope<a class="headerlink" href="#current-scope" title="Permanent link">&para;</a></h2>
+<p>The adapter defines catalogue and collection discovery, record listing and lookup,
+and record creation, replacement, and deletion. The inherited conformance method
+advertises OGC API - Records Part 1 Core. The project description also mentions
+Part 3, but the current route module has no PATCH, harvest, or catalogue-wide search
+endpoint. See <a href="reference/api/#implementation-limitations">implementation limitations</a>
+before deploying this revision.</p>
+<p>There is no package-specific CLI. Run the ASGI application with
+<code>python -m uvicorn ogcapi_records_protocol.main:app</code> after installing a provider.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="tutorials/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/ogcapi-records-protocol" class="fa fa-code-fork" style="color: #fcfcfc"> ogcapi-records-protocol</a>
+        </span>
+    
+    
+    
+      <span><a href="tutorials/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-17 21:09:36.742707+00:00
+-->
