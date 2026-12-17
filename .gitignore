@@ -40,3 +40,6 @@ site/
 
 ./openapi/ogcapi-features_bundled.yaml
 *.svg
+
+# Demo runtime state
+demo/data/

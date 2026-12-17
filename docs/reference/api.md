@@ -66,7 +66,8 @@ Record responses use `application/geo+json`. Other data responses use
   provider. This conversion is not full validation against the OGC Records schema.
 - PUT forwards a dictionary without converting it into an `OGCRecord`.
 - Missing or null POST/PUT bodies produce 400. Request validation failures,
-  including record parsing failures, produce 422.
+  including record parsing failures, produce 422. Invalid query parameters
+  produce the OpenAPI contract's 400 response.
 
 ## Errors
 
@@ -74,7 +75,9 @@ Missing records or collections produce 404 using the optional/boolean return
 values above. Exceptions caught by route handlers become 500; their descriptions
 currently include the provider exception text. The generic uncaught-exception
 handler returns an internal-server-error description. Error bodies contain string
-`code` and `description` fields.
+`code` and `description` fields and use `application/problem+json`. The referenced
+OpenAPI problem schema permits these additional fields; this preserves the existing
+error envelope while honoring the required media type.
 
 An empty `ItemCollection` is a successful query response, not a missing resource.
 Raising a FastAPI exception inside a provider does not bypass the route's broad

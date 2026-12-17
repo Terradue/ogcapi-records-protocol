@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ogcapi-records-protocol-demo"
+version = "0.1.0"
+description = "SQLite catalogue and OpenAPI validation demo for OGC API Records"
+requires-python = ">=3.11"
+dependencies = [
+  "ogcapi-records-protocol",
+  "uvicorn>=0.54,<1",
+  "openapi-core[requests]==0.23.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx2==2.0.0", "types-requests", "types-PyYAML"]
+
+[project.entry-points."ogcapi.service"]
+ogcapi_records_service = "ogcapi_records_demo.service:get_service"
+
+[project.scripts]
+records-demo-validate = "ogcapi_records_demo.validate:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ogcapi_records_demo"]

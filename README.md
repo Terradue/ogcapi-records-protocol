@@ -74,3 +74,14 @@ using an isolated mock backend; no external catalogue is required.
 ## License
 
 [![Apache License, Version 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+
+## Runnable validation demo
+
+The [SQLite demo](demo/README.md) implements a persistent provider and validates
+31 live HTTP exchanges against `openapi/ogcapi-features.yaml`:
+
+```console
+bash demo/start.sh
+# In another terminal:
+bash demo/validate.sh
+```

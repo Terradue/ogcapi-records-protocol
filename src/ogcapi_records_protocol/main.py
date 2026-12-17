@@ -37,7 +37,6 @@ if TYPE_CHECKING:
     from pystac import Collection, ItemCollection
 
 from .models import (
-    Collections,
     ConformanceClasses,
     LandingPage,
 )
@@ -49,6 +48,7 @@ from .plugin_loader import load_dependency
 
 JSON_MEDIA_TYPE = "application/json"
 GEOJSON_MEDIA_TYPE = "application/geo+json"
+PROBLEM_MEDIA_TYPE = "application/problem+json"
 
 ogcapi_records_service = load_dependency("ogcapi_records_service")
 
@@ -64,7 +64,7 @@ app = FastAPI(
 async def http_exception_handler(_request: Request, error: StarletteHTTPException) -> JSONResponse:
     """Return application and framework HTTP errors using the STAC error schema."""
     return JSONResponse(
-        media_type=JSON_MEDIA_TYPE,
+        media_type=PROBLEM_MEDIA_TYPE,
         status_code=error.status_code,
         headers=error.headers,
         content=OGCException(code=str(error.status_code), description=str(error.detail)).model_dump(
@@ -82,10 +82,17 @@ async def validation_exception_handler(
         f"{'.'.join(str(part) for part in issue['loc'])}: {issue['msg']}"
         for issue in error.errors()
     )
+    status_code = (
+        status.HTTP_400_BAD_REQUEST
+        if any(issue["loc"][0] == "query" for issue in error.errors() if issue["loc"])
+        else status.HTTP_422_UNPROCESSABLE_CONTENT
+    )
     return JSONResponse(
-        media_type=JSON_MEDIA_TYPE,
-        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-        content=OGCException(code="422", description=description).model_dump(mode="json"),
+        media_type=PROBLEM_MEDIA_TYPE,
+        status_code=status_code,
+        content=OGCException(code=str(status_code), description=description).model_dump(
+            mode="json"
+        ),
     )
 
 
@@ -93,7 +100,7 @@ async def validation_exception_handler(
 async def unexpected_exception_handler(_request: Request, error: Exception) -> JSONResponse:
     """Return a generic server error without exposing application failure details."""
     return JSONResponse(
-        media_type=JSON_MEDIA_TYPE,
+        media_type=PROBLEM_MEDIA_TYPE,
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content=OGCException(code="500", description="Internal Server Error").model_dump(
             mode="json"
@@ -144,16 +151,17 @@ def get_landing_page(
 
 @app.get(
     "/collections",
-    response_model=Collections,
+    response_model=None,
     responses={"4XX": {"model": OGCException}, "5XX": {"model": OGCException}},
     tags=["Capabilities"],
 )
 def get_collections(
     request: Request, service: OGCApiRecordsService = Depends(ogcapi_records_service)
-) -> Collections:
+) -> Response:
     """List collections from the configured service."""
     try:
-        return service.get_collections(_get_url(request))
+        collections = service.get_collections(_get_url(request))
+        return JSONResponse(content=collections.model_dump(mode="json"), media_type=JSON_MEDIA_TYPE)
     except Exception as e:
         raise _server_error(
             f"An error occurred when retrieving the Collections for the current Catalogue: {e}"

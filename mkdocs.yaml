@@ -34,6 +34,7 @@ nav:
       - Register a service: how-to/register-service.md
       - Run with Uvicorn: how-to/deploy-uvicorn.md
       - Run commands: how-to/use-cli.md
+      - Validate the demo: how-to/validate-demo.md
   - Reference:
       - Overview: reference/index.md
       - Service and HTTP API: reference/api.md

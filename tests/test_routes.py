@@ -95,8 +95,9 @@ def test_invalid_query_does_not_call_service(
     client: TestClient, service: MagicMock, query: str
 ) -> None:
     response = client.get(f"/collections/catalogue/items?{query}")
-    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
-    assert response.json()["code"] == "422"
+    assert response.status_code == HTTPStatus.BAD_REQUEST
+    assert response.json()["code"] == "400"
+    assert response.headers["content-type"] == "application/problem+json"
     assert "query" in response.json()["description"]
     service.get_features.assert_not_called()
 
@@ -254,3 +255,9 @@ def test_http_exception_preserves_headers(client: TestClient, api: ModuleType) -
     assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.headers["www-authenticate"] == "Bearer"
     assert response.json() == {"code": "401", "description": "Authentication required"}
+
+
+def test_runtime_openapi_is_available(client: TestClient) -> None:
+    response = client.get("/openapi.json")
+    assert response.status_code == HTTPStatus.OK
+    assert "/collections" in response.json()["paths"]
