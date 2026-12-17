@@ -29,6 +29,7 @@ or a remote catalogue without changing the route module.
 
 ## Start here
 
+- [Run and validate the demo](how-to/validate-demo.md): explore a SQLite provider and check its OpenAPI contract.
 - [Build your first provider](tutorials/first-steps.md): implement and exercise an empty catalogue.
 - [Install](how-to/install.md): prepare the protocol, provider, and ASGI server.
 - [Register a service factory](how-to/register-service.md): configure provider discovery.

@@ -20,5 +20,4 @@ limitations under the License.
 - [Register a service factory](register-service.md).
 - [Run with Uvicorn](deploy-uvicorn.md).
 - [Run commands and check the version](use-cli.md).
-
-- [Validate the protocol with the demo](validate-demo.md).
+- [Run and validate the demo](validate-demo.md).
