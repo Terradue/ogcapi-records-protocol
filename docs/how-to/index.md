@@ -1,5 +1,5 @@
 <!--
-Copyright {{ copyright_year }} Terradue
+Copyright 2026 Terradue
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -16,9 +16,7 @@ limitations under the License.
 
 # How-to guides
 
-How-to guides are task-oriented recipes. Each page should help an already-oriented user complete one specific task.
-
-Available guides:
-
-- [Install](install.md)
-- [Use the CLI](use-cli.md)
+- [Install the protocol and tools](install.md).
+- [Register a service factory](register-service.md).
+- [Run with Uvicorn](deploy-uvicorn.md).
+- [Run commands and check the version](use-cli.md).

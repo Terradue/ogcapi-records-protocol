@@ -16,18 +16,34 @@ limitations under the License.
 
 # OGC API - Records - Protocol
 
-A Python FastAPI HTTP adapter for OGC API - Records - Part 1: Core  + Part 3: Create, Replace, Update, Delete, Harvest.
+Expose an existing catalogue through a FastAPI HTTP adapter while keeping data
+access and persistence in your own Python service. The adapter supplies routes,
+request parsing, response serialization, and HTTP error handling. Your installed
+provider implements `OGCApiRecordsService` and maps your backend's metadata to
+PySTAC collections and OGC records.
 
-Use these docs by intent:
+No database is bundled. Providers can connect to a database, search index, files,
+or a remote catalogue without changing the route module.
 
-- [Tutorials](tutorials/): learn by completing a guided path.
-- [How-to guides](how-to/): solve specific tasks.
-- [Reference](reference/): look up commands, APIs, and configuration.
-- [Explanation](explanation/): understand design decisions and concepts.
+![Architecture](./diagrams/architecture.svg)
 
-## Quick start
+## Start here
 
-```bash
-pip install ogcapi-records-protocol
-ogcapi_records_protocol --version
-```
+- [Build your first provider](tutorials/first-steps.md): implement and exercise an empty catalogue.
+- [Install](how-to/install.md): prepare the protocol, provider, and ASGI server.
+- [Register a service factory](how-to/register-service.md): configure provider discovery.
+- [Run with Uvicorn](how-to/deploy-uvicorn.md): start the HTTP adapter.
+- [Service reference](reference/api.md): check signatures, routes, and response semantics.
+- [Architecture](explanation/architecture.md): understand the provider boundary.
+
+## Current scope
+
+The adapter defines catalogue and collection discovery, record listing and lookup,
+and record creation, replacement, and deletion. The inherited conformance method
+advertises OGC API - Records Part 1 Core. The project description also mentions
+Part 3, but the current route module has no PATCH, harvest, or catalogue-wide search
+endpoint. See [implementation limitations](reference/api.md#implementation-limitations)
+before deploying this revision.
+
+There is no package-specific CLI. Run the ASGI application with
+`python -m uvicorn ogcapi_records_protocol.main:app` after installing a provider.

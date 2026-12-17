@@ -14,12 +14,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Use the CLI
+# Run commands
 
-Run the CLI entry point:
+This package does not define a console-script entry point or a `cli` module.
+Use Python and your ASGI server instead:
 
 ```bash
-ogcapi_records_protocol --version
+python -c 'from ogcapi_records_protocol import __version__; print(__version__)'
+python -m uvicorn ogcapi_records_protocol.main:app --host 127.0.0.1 --port 8000
 ```
 
-Add project-specific commands here as the command surface evolves.
+The server command requires an installed provider. See
+[registration](register-service.md) and [deployment](deploy-uvicorn.md).

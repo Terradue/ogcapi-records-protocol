@@ -36,7 +36,8 @@ This project is templated a Hatch-based Python package with:
 
 ## Documentation
 
-Project documentation is published at: 
+Read the [project documentation](https://terradue.github.io/ogcapi-records-protocol/)
+or start with the [provider tutorial](docs/tutorials/first-steps.md) in this checkout.
 
 ## Contribute
 

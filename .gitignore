@@ -39,3 +39,4 @@ site/
 .task
 
 ./openapi/ogcapi-features_bundled.yaml
+*.svg

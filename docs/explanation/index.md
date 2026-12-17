@@ -1,5 +1,5 @@
 <!--
-Copyright {{ copyright_year }} Terradue
+Copyright 2026 Terradue
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -16,8 +16,5 @@ limitations under the License.
 
 # Explanation
 
-Explanation documentation is understanding-oriented. It should describe background, trade-offs, and rationale.
-
-Available explanation pages:
-
-- [Architecture](architecture.md)
+[Architecture](architecture.md) explains the service boundary, provider discovery,
+resource lifetimes, and the relationship between schemas and runtime routes.

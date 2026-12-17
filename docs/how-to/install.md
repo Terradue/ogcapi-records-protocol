@@ -16,16 +16,50 @@ limitations under the License.
 
 # Install
 
-## From PyPI
+Use Python 3.11 or later. Install the protocol, your provider package, and an ASGI
+server in the same environment.
 
 ```bash
-pip install ogcapi-records-protocol
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install ogcapi-records-protocol uvicorn
 ```
 
-## From source
+Then install your provider from its project directory:
 
 ```bash
-git clone 
+python -m pip install -e .
+```
+
+The protocol depends on FastAPI, PySTAC, and `pystac-ext-ogc-record`. Uvicorn is a
+separate server dependency. Installation alone does not register a catalogue;
+follow the [provider tutorial](../tutorials/first-steps.md) to create one.
+
+## Install the protocol from source
+
+```bash
+git clone https://github.com/Terradue/ogcapi-records-protocol.git
 cd ogcapi-records-protocol
-hatch env create
+python -m pip install -e .
 ```
+
+Check the installed version without importing the HTTP application:
+
+```bash
+python -c 'from ogcapi_records_protocol import __version__; print(__version__)'
+```
+
+## Build these docs
+
+From the protocol checkout, install the documentation tools and build locally:
+
+```bash
+python -m pip install mkdocs 'mkdocstrings[python]' pymdown-extensions
+python -m mkdocs build --strict
+python -m mkdocs serve
+```
+
+The Python reference uses static source inspection; building it does not require
+a registered provider. The repository's documentation workflow pins its build
+tool versions. For code changes, run the Hatch checks documented in the repository
+README.
