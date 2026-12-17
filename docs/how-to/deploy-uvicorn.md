@@ -17,10 +17,7 @@ limitations under the License.
 # Run with Uvicorn
 
 Install the protocol, Uvicorn, and exactly one registered provider in the same
-Python environment. Review the current
-[implementation limitations](../reference/api.md#implementation-limitations):
-this revision has response-model declarations that can prevent startup even when
-provider registration is correct.
+Python environment.
 
 The ASGI application target is:
 

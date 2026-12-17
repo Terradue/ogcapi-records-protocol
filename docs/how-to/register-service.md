@@ -65,6 +65,3 @@ type. Keep backend state and connection lifetimes explicit in your provider.
 | `Dependency is not callable` | Point the entry at a factory or callable class rather than a service instance. |
 | Import error from the provider | Check its module path and dependencies in the server environment. |
 | Abstract class cannot be instantiated | Implement all seven abstract operations. |
-
-Registration errors differ from the current adapter's
-[response-model limitations](../reference/api.md#implementation-limitations).

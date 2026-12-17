@@ -60,6 +60,17 @@ Run the complete hook explicitly with:
 task quality:pre-commit:run
 ```
 
+Run the unit and HTTP adapter tests with branch coverage on Python 3.12:
+
+```console
+hatch run +py=3.12 test:test-cov
+```
+
+Use `hatch run test:test-cov` to run the configured Python 3.11–3.15 matrix.
+Coverage measures production code and must reach 95%. The suite tests provider
+discovery, service metadata, serialization, and HTTP success and failure paths
+using an isolated mock backend; no external catalogue is required.
+
 ## License
 
 [![Apache License, Version 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)

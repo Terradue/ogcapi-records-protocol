@@ -52,7 +52,7 @@ are marked `final`. The conformance declaration contains
 | `DELETE /collections/{collectionId}/items/{featureId}` | `delete_resource` | 204, no body |
 
 Record responses use `application/geo+json`. Other data responses use
-`application/json`. Route definitions are subject to the startup limitations below.
+`application/json`.
 
 ## Query and body handling
 
@@ -82,15 +82,10 @@ exception handler; use the documented return values for ordinary missing resourc
 
 ## Implementation limitations
 
-- The landing route declares the PySTAC-derived `LandingPage` as a FastAPI
-  response model. It has no Pydantic schema adapter, which can prevent route registration.
-- PUT, DELETE, and conformance response declarations reference Python's built-in
-  `Exception` rather than the package's error model, another invalid response-model type.
 - The inherited landing page includes a `/search` link, but no such route is defined.
 - No PATCH, harvest, queryables, or CQL2 filter routes are implemented here.
 
-These are limitations of the current application, not provider-registration
-requirements. The bundled [OpenAPI HTML](openapi.html) describes an upstream example
+The bundled [OpenAPI HTML](openapi.html) describes an upstream example
 and is not synchronized with every runtime customization.
 
 ## Python service class

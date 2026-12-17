@@ -19,8 +19,7 @@ limitations under the License.
 This tutorial implements an empty catalogue with all seven abstract operations.
 It demonstrates provider packaging and discovery without a database. Writes are
 intentionally unavailable; this is an integration example, not a conformant
-production catalogue. You can exercise the provider independently of the current
-[HTTP startup limitations](../reference/api.md#implementation-limitations).
+production catalogue. First exercise the provider directly, then run the HTTP adapter.
 
 ## 1. Create a provider project
 
@@ -163,9 +162,7 @@ The server target is:
 python -m uvicorn ogcapi_records_protocol.main:app --host 127.0.0.1 --port 8000
 ```
 
-This revision has invalid response-model declarations that can prevent startup;
-see the [reference](../reference/api.md#implementation-limitations). Once those are
-resolved, the example should return an empty listing from `GET /collections`,
+The example returns an empty listing from `GET /collections`,
 a declaration from `GET /conformance`, and 404 for missing collections and records.
 See [Run with Uvicorn](../how-to/deploy-uvicorn.md) for deployment details.
 

@@ -123,7 +123,7 @@ def _get_url(request: Request) -> str:
 
 @app.get(
     "/",
-    response_model=LandingPage,
+    response_model=None,
     responses={"4XX": {"model": OGCException}, "5XX": {"model": OGCException}},
     tags=["Capabilities"],
 )
@@ -376,8 +376,11 @@ def get_feature(
 @app.put(
     "/collections/{collectionId}/items/{featureId}",
     response_model=None,
-    status_code=204,
-    responses={"500": {"model": Exception}},
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={
+        "4XX": {"model": OGCException},
+        "5XX": {"model": OGCException},
+    },
     tags=["update"],
 )
 def update_resource(
@@ -421,8 +424,11 @@ def update_resource(
 @app.delete(
     "/collections/{collectionId}/items/{featureId}",
     response_model=None,
-    status_code=204,
-    responses={"500": {"model": Exception}},
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={
+        "4XX": {"model": OGCException},
+        "5XX": {"model": OGCException},
+    },
     tags=["delete"],
 )
 def delete_resource(
@@ -456,7 +462,10 @@ def delete_resource(
 @app.get(
     "/conformance",
     response_model=ConformanceClasses,
-    responses={"500": {"model": Exception}},
+    responses={
+        "4XX": {"model": OGCException},
+        "5XX": {"model": OGCException},
+    },
     tags=["Capabilities"],
 )
 def get_conformance_declaration(
