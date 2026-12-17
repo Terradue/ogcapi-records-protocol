@@ -1,0 +1,65 @@
+# Copyright 2026 Terradue
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+version: '3'
+
+includes:
+  gitub: https://raw.githubusercontent.com/Terradue/taskfile-utils/refs/heads/main/github.yaml
+  openapi: https://raw.githubusercontent.com/Terradue/taskfile-utils/refs/heads/main/openapi.yaml
+  python: https://raw.githubusercontent.com/Terradue/taskfile-utils/refs/heads/main/python.yaml
+  quality: https://raw.githubusercontent.com/Terradue/taskfile-utils/refs/heads/main/quality.yaml
+
+tasks:
+
+  update_deps:
+    cmds:
+    - task: gitub:update_actions
+    - task: python:update_dependencies
+
+  default:
+    cmds:
+    - task: quality:pre-commit:run
+
+  download-ogcapi-features:
+    internal: true
+    status:
+      - '[ -f ./openapi/ogcapi-features.yaml ]'
+    cmds:
+      - mkdir -p ./openapi
+      - >-
+        curl --fail --location --show-error
+        "https://raw.githubusercontent.com/opengeospatial/ogcapi-records/refs/heads/master/extensions/transactions/create-replace-update-delete-harvest/examples/openapi/ogcapi-features-4-example1.yaml"
+        --output "./openapi/ogcapi-features.yaml"
+  
+  generate_openapi:
+    deps:
+      - download-ogcapi-features
+    cmds:
+      - task: openapi:generate_docs
+        vars:
+          API: './openapi/ogcapi-features.yaml'
+          OUTPUT: './docs/reference/openapi.html'
+
+  generate_fastapi:
+    deps:
+      - download-ogcapi-features
+    cmds:
+      - task: openapi:bundle
+        vars:
+          API: './openapi/ogcapi-features.yaml'
+          OUTPUT: './openapi/ogcapi-features_bundled.yaml'
+      - task: openapi:generate_fastapi
+        vars:
+          API: './openapi/ogcapi-features_bundled.yaml'
+          OUTPUT: './src/ogcapi_records_protocol'
