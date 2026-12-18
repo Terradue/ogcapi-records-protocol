@@ -116,7 +116,7 @@ exclude_lines = [
 skip-install = false
 dependencies = [
   "pytest==9.2.0",
-  "httpx2==2.0.0",
+  "httpx2==2.18.1",
   "pytest-cov==7.1.0",
 ]
 
@@ -155,7 +155,7 @@ dependencies = [
   "ruff==0.17.4",
   "bandit==1.9.4",
   "pytest==9.2.0",
-  "httpx2==2.0.0",
+  "httpx2==2.18.1",
 ]
 
 # ---------------------------------------------------------------------------
@@ -324,6 +324,6 @@ check = [
 [project.optional-dependencies]
 test = [
   "pytest==9.2.0",
-  "httpx2==2.0.0",
+  "httpx2==2.18.1",
   "pytest-cov==7.1.0"
 ]
