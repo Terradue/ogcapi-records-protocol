@@ -41,7 +41,7 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-  "pystac>=1.14,<2",
+  "pystac>=1.16.1,<2",
   "pystac-ext-ogc-record>=1.1.0",
   "fastapi>=0.162.4",
 ]
